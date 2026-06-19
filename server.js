@@ -81,6 +81,7 @@ wss.on("connection", (ws, req) => {
         }
         desktops.set(deviceId, ws);
         console.log(`[Relay] Desktop registered: ${deviceId}`);
+        console.log(`[Relay] Total desktops: ${desktops.size}`);
         ws.send(
           JSON.stringify({
             type: "relay.registered",
@@ -90,9 +91,9 @@ wss.on("connection", (ws, req) => {
       } else if (role === "mobile" && deviceId) {
         // Mobile 注册，指定目标 deviceId
         mobiles.set(clientId, { ws, targetDeviceId: deviceId });
-        console.log(
-          `[Relay] Mobile ${clientId} targeting device: ${deviceId}`
-        );
+        console.log(`[Relay] Mobile ${clientId} targeting device: ${deviceId}`);
+        console.log(`[Relay] Total mobiles: ${mobiles.size}`);
+        console.log(`[Relay] Registered desktops: ${Array.from(desktops.keys()).join(', ')}`);
 
         // 检查目标 desktop 是否在线
         const targetDesktop = desktops.get(deviceId);
